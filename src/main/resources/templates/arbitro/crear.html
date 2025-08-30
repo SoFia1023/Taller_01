@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Crear árbitro (Taller)</title>
+</head>
+<body>
+<h1>Crear árbitro (Taller)</h1>
+
+<form th:action="@{/arbitro}" th:object="${arbitro}" method="post">
+  <div>
+    <label>Escalafón:</label>
+    <input type="text" th:field="*{escalafon}" />
+    <span th:if="${#fields.hasErrors('escalafon')}" th:errors="*{escalafon}">Error</span>
+  </div>
+
+  <div>
+    <label>Especialidad:</label>
+    <input type="text" th:field="*{especialidad}" />
+    <span th:if="${#fields.hasErrors('especialidad')}" th:errors="*{especialidad}">Error</span>
+  </div>
+
+  <div>
+    <label>URL Foto:</label>
+    <input type="text" th:field="*{urlFoto}" />
+    <span th:if="${#fields.hasErrors('urlFoto')}" th:errors="*{urlFoto}">Error</span>
+  </div>
+
+  <div>
+    <label>Disponibilidad (YYYY-MM-DD):</label>
+    <input type="text" th:field="*{disponibilidadFecha}" placeholder="2025-09-01"/>
+    <span th:if="${#fields.hasErrors('disponibilidadFecha')}" th:errors="*{disponibilidadFecha}">Error</span>
+  </div>
+
+  <div style="margin-top:8px;">
+    <button type="submit">Guardar</button>
+    <a th:href="@{/arbitro}">Volver</a>
+  </div>
+</form>
+
+</body>
+</html>

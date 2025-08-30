@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Listar árbitros (Taller)</title>
+</head>
+<body>
+<h1>Listar árbitros (Taller)</h1>
+
+<p><a th:href="@{/arbitro}">Inicio</a> | <a th:href="@{/arbitro/nuevo}">Crear</a></p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>URL Foto del árbitro</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="it : ${items}">
+    <td>
+      <a th:href="@{|/arbitro/${it.id}|}" th:text="${it.id}">1</a>
+    </td>
+    <td th:text="${it.urlFoto}">https://example.com/imagen.jpg</td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

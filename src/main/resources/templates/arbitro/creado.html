@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Creado</title>
+</head>
+<body>
+<h1 th:text="${msg}">Elemento creado satisfactoriamente</h1>
+
+<p>ID creado: <span th:text="${id}">1</span></p>
+
+<p>
+  <a th:href="@{/arbitro/lista}">Ir a listar </a> |  <!-- Actividad 4-->
+  <a th:href="@{/arbitro}">Inicio</a>
+</p>
+</body>
+</html>

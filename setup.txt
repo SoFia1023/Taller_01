@@ -1,0 +1,44 @@
+Proyecto: Taller01 - Clase Arbitro
+========================================
+
+1. Requisitos previos
+---------------------
+- Java 17 o superior instalado (ver con: java -version)
+- Maven Wrapper incluido en el proyecto (./mvnw o mvnw.cmd)
+- Navegador web para probar la aplicación y la consola H2
+
+2. Cómo correr el proyecto
+--------------------------
+Comando:
+    ./mvnw spring-boot:run "-Dspring-boot.run.profiles=dev"
+
+> Nota: el perfil `dev` ya está definido en application.properties, 
+> así que también basta con:
+>     ./mvnw spring-boot:run
+
+3. Configuración de base de datos
+---------------------------------
+- El proyecto usa H2 en memoria, no se requiere instalar nada externo.
+- Configuración activa: `src/main/resources/application-dev.properties`
+
+  spring.datasource.url=jdbc:h2:mem:Taller01
+  spring.datasource.username=sa
+  spring.datasource.password=
+
+- La base de datos se crea al arrancar la aplicación y se borra al detenerla.
+
+4. Acceder a la consola H2
+--------------------------
+Abrir en el navegador:
+    http://localhost:8080/h2-console
+
+Configurar:
+    JDBC URL: jdbc:h2:mem:Taller01
+    User Name: sa
+    Password: (dejar vacío)
+
+5. Ruta inicial de la aplicación
+-----------------------------------
+- Vista inicial del taller:
+    http://localhost:8080/arbitro
+

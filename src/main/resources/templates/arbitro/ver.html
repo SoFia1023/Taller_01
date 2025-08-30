@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ver árbitro (Taller)</title>
+</head>
+<body>
+<h1>Ver árbitro (Taller)</h1>
+
+<p><a th:href="@{/arbitro/lista}">Volver a lista</a></p>
+
+<ul>
+  <li><strong>ID:</strong> <span th:text="${item.id}">1</span></li>
+  <li><strong>Escalafón:</strong> <span th:text="${item.escalafon}">PROFESIONAL</span></li>
+  <li><strong>Especialidad:</strong> <span th:text="${item.especialidad}">PRINCIPAL</span></li>
+  <li><strong>URL Foto:</strong> <span th:text="${item.urlFoto}">https://...</span></li>
+  <li><strong>Disponibilidad (YYYY-MM-DD):</strong> <span th:text="${item.disponibilidadFecha}">2025-09-01</span></li>
+</ul>
+
+<form th:action="@{|/arbitro/${item.id}/eliminar|}" method="post" style="margin-top:10px;">
+  <button type="submit">Eliminar</button> <!-- Actividad 6-->
+</form>
+
+</body>
+</html>
