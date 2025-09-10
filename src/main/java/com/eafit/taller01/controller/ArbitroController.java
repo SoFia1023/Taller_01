@@ -18,20 +18,20 @@ public class ArbitroController {
         this.service = service;
     }
 
-    // Actividad 1: vista inicial con 2 enlaces (a Actividad 2 y 4)
+    // Actividad 1
     @GetMapping
     public String index() {
         return "/arbitro/index";
     }
 
-    // Actividad 2: formulario de creación
+    // Actividad 2
     @GetMapping("/nuevo")
     public String formCrear(Model model) {
         model.addAttribute("arbitro", new Arbitro());
         return "/arbitro/crear";
     }
 
-    // Actividad 3: inserción (recibe formulario, valida, guarda, muestra mensaje)
+    // Actividad 3
     @PostMapping
     public String crear(@Valid @ModelAttribute("arbitro") Arbitro arbitro,
                         BindingResult br,
@@ -45,21 +45,21 @@ public class ArbitroController {
         return "/arbitro/creado";
     }
 
-    // Actividad 4: listar (solo id y 'URL Foto' como identificador)
+    // Actividad 4
     @GetMapping("/lista")
     public String lista(Model model) {
         model.addAttribute("items", service.listar());
         return "/arbitro/lista";
     }
 
-    // Actividad 5: ver detalle completo + botón a borrar (Actividad 6)
+    // Actividad 5
     @GetMapping("/{id}")
     public String ver(@PathVariable Long id, Model model) {
         model.addAttribute("item", service.ver(id));
         return "/arbitro/ver";
     }
 
-    // Actividad 6: borrar y redirigir a lista
+    // Actividad 6
     @PostMapping("/{id}/eliminar")
     public String eliminar(@PathVariable Long id) {
         service.borrar(id);

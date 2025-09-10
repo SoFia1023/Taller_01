@@ -11,21 +11,21 @@ public class Arbitro {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id; // primitivo (wrapper), autogenerado
+    private Long id;
 
     @NotBlank
     @Size(max = 50)
-    private String escalafon; // p.ej., "PROFESIONAL", "REGIONAL"
+    private String escalafon; 
 
     @NotBlank
     @Size(max = 50)
-    private String especialidad; // p.ej., "PRINCIPAL", "ASISTENTE"
+    private String especialidad; 
 
     @NotBlank
     @Size(max = 255)
-    private String urlFoto; // URL en texto
+    private String urlFoto; 
 
-    // YYYY-MM-DD (validamos formato de texto)
+    // YYYY-MM-DD 
     @NotBlank
     @Pattern(regexp = "^\\d{4}-\\d{2}-\\d{2}$", message = "Formato esperado: YYYY-MM-DD")
     private String disponibilidadFecha;
